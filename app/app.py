@@ -8,8 +8,10 @@ import random
 app = Flask(__name__)
 
 # VULN 1: Hardcoded credentials (CWE-798 / OWASP A07 - Identification & Authentication Failures)
-DB_PASSWORD = "SuperSecret123!"
-API_KEY = "FAKE-API-KEY-FOR-DEMO-PURPOSES-1234567890"
+# VULN 1: Hardcoded credentials (CWE-798 / OWASP A07 - Identification & Authentication Failures)
+DB_PASSWORD = "pQ7!vN2$xR9#kL4@wZ8&mB3^tY6*jF1"
+AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYzLqNKMs9v"
+GITHUB_PAT = "ghp_a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7Zx"
 
 # VULN 2: Weak hashing algorithm (CWE-327 / OWASP A02 - Cryptographic Failures)
 def hash_password(password):
