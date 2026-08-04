@@ -9,9 +9,9 @@ app = Flask(__name__)
 
 # VULN 1: Hardcoded credentials (CWE-798 / OWASP A07 - Identification & Authentication Failures)
 # VULN 1: Hardcoded credentials (CWE-798 / OWASP A07 - Identification & Authentication Failures)
-DB_PASSWORD = "pQ7!vN2$xR9#kL4@wZ8&mB3^tY6*jF1"
-AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYzLqNKMs9v"
-GITHUB_PAT = "ghp_a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7Zx"
+DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
+AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY", "")
+GITHUB_PAT = os.environ.get("GITHUB_PAT", "")
 
 # VULN 2: Weak hashing algorithm (CWE-327 / OWASP A02 - Cryptographic Failures)
 def hash_password(password):
