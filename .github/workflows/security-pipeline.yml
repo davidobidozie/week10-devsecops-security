@@ -12,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # full history needed for gitleaks
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,13 +26,18 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Bandit (SAST)
+        id: bandit
+        continue-on-error: true
         run: bandit -r app/ -f json -o bandit-report.json -ll
-        # -ll = only report Medium/High severity; still exits non-zero on findings
 
       - name: Run pip-audit (SCA)
+        id: pip_audit
+        continue-on-error: true
         run: pip-audit -r requirements.txt --format json -o pip-audit-report.json
 
       - name: Run Gitleaks (Secret Detection)
+        id: gitleaks
+        continue-on-error: true
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -45,3 +50,11 @@ jobs:
           path: |
             bandit-report.json
             pip-audit-report.json
+
+      - name: Fail pipeline if any scan failed
+        if: steps.bandit.outcome == 'failure' || steps.pip_audit.outcome == 'failure' || steps.gitleaks.outcome == 'failure'
+        run: |
+          echo "Bandit: ${{ steps.bandit.outcome }}"
+          echo "pip-audit: ${{ steps.pip_audit.outcome }}"
+          echo "Gitleaks: ${{ steps.gitleaks.outcome }}"
+          exit 1
